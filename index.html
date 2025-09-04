@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎶 दिवस १ — नर्वस सिस्टीम 101 (Orange Cosmic Edition)</title>
+  <meta name="description" content="दिवस १: तुमच्या नर्वस सिस्टीमला सोप्या भाषेत समजून घ्या — orange cosmic, dramatic type, big↔small text." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Zilla+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0a0e;
+      --bg-deep:#06050a;
+      --orange:#ff7a18;
+      --amber:#ffb703;
+      --peach:#ff9457;
+      --text:#e9e9ef;
+      --muted:#a9a9b6;
+      --card:#100f14cc;
+      --stroke: #ffffff10;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 70% -10%, #271600, transparent 60%),
+                  radial-gradient(800px 600px at 10% 120%, #1a0f00, transparent 60%),
+                  linear-gradient(180deg, var(--bg), var(--bg-deep));
+      overflow-x:hidden;
+    }
+
+    /* Cosmic starfield */
+    .stars, .stars:before, .stars:after{
+      position:fixed; inset:0; content:""; z-index:-2; pointer-events:none;
+      background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><circle cx="1" cy="1" r="1" fill="white"/></svg>') repeat;
+      opacity:.12; animation: drift 120s linear infinite;
+    }
+    .stars:before{ opacity:.08; transform:scale(1.5); filter:blur(0.5px); animation-duration:180s; }
+    .stars:after{ opacity:.18; transform:scale(0.8); filter:blur(1px); animation-duration:90s; }
+    @keyframes drift { from{ background-position:0 0;} to{ background-position: 2000px 1000px; } }
+
+    header{
+      position:relative; padding:64px 24px 24px; overflow:hidden;
+      border-bottom:1px solid var(--stroke);
+    }
+    .orb{
+      position:absolute; width:720px; height:720px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, var(--amber), var(--orange) 45%, transparent 60%);
+      filter: blur(60px) saturate(120%); opacity:.15; top:-260px; right:-260px;
+      animation: float 12s ease-in-out infinite alternate;
+    }
+    @keyframes float{ from{ transform:translateY(-10px)} to{ transform:translateY(20px)} }
+
+    .container{ width:min(1100px, 92%); margin:0 auto; }
+
+    .badge{
+      display:inline-flex; gap:.5rem; align-items:center; font-weight:700; letter-spacing:.06em;
+      color:#0b0907; background:linear-gradient(90deg,var(--amber),var(--peach));
+      padding:.5rem .9rem; border-radius:999px; text-transform:uppercase; font-size:.76rem;
+      box-shadow:0 6px 20px #ff7a1833;
+    }
+
+    h1{
+      font-family: "Zilla Slab", serif; font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height:1.04; margin:18px 0 10px; letter-spacing:.5px;
+      background: linear-gradient(180deg, #fff, #ffd8b5 60%, #ffc38a);
+      -webkit-background-clip: text; background-clip:text; color:transparent;
+      text-shadow: 0 0 20px #ff7a181a;
+    }
+    .subtitle{
+      color:var(--muted); font-size:clamp(1rem, 1.8vw, 1.2rem); max-width:70ch;
+    }
+
+    .grid{ display:grid; gap:24px; grid-template-columns: 1fr; }
+    @media (min-width: 900px){ .grid{ grid-template-columns: 1.2fr .8fr; } }
+
+    .card{
+      background: linear-gradient(180deg, #0e0c12cc, #0b0a0ecc);
+      border:1px solid var(--stroke); border-radius:20px; padding:24px;
+      box-shadow: 0 10px 40px #00000040, inset 0 1px 0 #ffffff06;
+      backdrop-filter: blur(8px);
+    }
+
+    h2, h3{ font-family:"Zilla Slab", serif; letter-spacing:.3px; }
+    h2{ font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin:.2rem 0 .8rem; }
+    h3{ font-size: clamp(1.2rem, 2vw, 1.5rem); margin:1.2rem 0 .4rem; }
+
+    p{ font-size:1.06rem; line-height:1.9; color:#eaeaf2; margin:.6rem 0; }
+    .muted{ color:var(--muted) }
+    .big{ font-size: clamp(1.25rem, 2.2vw, 1.4rem); line-height:1.85; }
+    .smol{ font-size:.96rem; opacity:.9; }
+
+    .quote{
+      border-left:3px solid var(--orange); padding-left:16px; margin:12px 0; color:#ffe6d1;
+      background: linear-gradient(90deg, #ff7a1810, transparent);
+    }
+
+    .split{
+      display:grid; grid-template-columns: 1fr; gap:16px; margin-top:10px;
+    }
+    @media (min-width:800px){ .split{ grid-template-columns: 1fr 1fr; } }
+
+    .mode{
+      border:1px solid var(--stroke); border-radius:16px; padding:18px; position:relative; overflow:hidden;
+    }
+    .mode.accel{ background: linear-gradient(180deg, #1a0f00, #0f0b08); }
+    .mode.brake{ background: linear-gradient(180deg, #0b1012, #0a0f0c); }
+    .tag{
+      position:absolute; top:14px; right:14px; font-size:.72rem; letter-spacing:.08em; opacity:.9;
+      background:#ffffff12; border:1px solid #ffffff22; padding:.25rem .5rem; border-radius:999px;
+    }
+
+    .kicker{ text-transform:uppercase; letter-spacing:.1em; color:#ffcf99; font-weight:800; font-size:.78rem; }
+
+    .callout{
+      margin-top:18px; border:1px dashed #ffffff30; border-radius:16px; padding:18px;
+      background: linear-gradient(180deg, #ff7a1809, transparent 50%);
+    }
+
+    .next{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:18px 22px; border-radius:16px; border:1px solid var(--stroke);
+      background: linear-gradient(90deg, #120f0a, #0e0e12);
+    }
+
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; border:none; cursor:pointer; font-weight:800;
+      letter-spacing:.02em; padding:14px 18px; border-radius:14px; color:#0b0705;
+      background:linear-gradient(90deg, var(--amber), var(--peach));
+      box-shadow: 0 10px 30px #ff880833; transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px #ff88084a; }
+
+    .accent{ color:#ffc48a; }
+
+    footer{ padding:60px 24px; color:var(--muted); text-align:center; font-size:.92rem; }
+
+    /* Big-small dramatic text utility */
+    .display{ font-family:"Zilla Slab", serif; font-weight:800; line-height:1.02; }
+    .display span.big{ font-size:clamp(2.2rem,4vw,3rem) }
+    .display span.small{ font-size:clamp(1rem,1.4vw,1.25rem); opacity:.85 }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <div class="orb"></div>
+    <div class="container">
+      <span class="badge">🎶 दिवस १ • Orange Cosmic</span>
+      <h1>तुमच्या शरीराचे <span class="accent">कमांड सेंटर</span> समजून घ्या — Nervous System 101</h1>
+      <p class="subtitle">चलो, डॉक्टर-लेवल jargon नाही — full simple, full vibe. आज आपण मज्जासंस्थेची बेसिक्स अशा पद्धतीने शिकणार आहोत की, तुम्हाला थेट control परत तुमच्याकडे आल्यासारखं वाटेल.</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 32px 0 80px;">
+
+    <section class="grid">
+      <article class="card">
+        <div class="kicker">भाग (अ)</div>
+        <h2>तुमचं शरीर तुमच्याशी काय बोलत आहे?</h2>
+        <p class="big">कधी तुम्हाला असं वाटलं आहे का, की तुमचं शरीर आणि मन तुमच्या <em>control</em> मध्ये नाही? सततची धावपळ, कामाचा ताण, नात्यांमधील चढ-उतार... या सगळ्यात कधीकधी डोकं सुन्न झाल्यासारखं वाटतं. छातीत उगाच धडधडतं, रात्री शांत झोप लागत नाही, किंवा कधीकधी काहीही न करता थकवा जाणवतो. आपण म्हणतो — “चिंता/स्ट्रेस आहे”, पण यामागे काम करतं एक शक्तिशाली नेटवर्क — <strong>नर्वस सिस्टीम</strong>.</p>
+        <p>या पुस्तकात आपण याच सिस्टीमची ओळख करून घेणार आहोत. पण घाबरू नका! डॉक्टर/सायंटिस्ट असण्याची गरज नाही. आपण सगळं super simple आणि मनोरंजक पद्धतीने समजून घेऊ.</p>
+        <div class="quote">
+          <p>चलो तर मग, तुमच्या शरीराच्या या ‘कमांड सेंटर’ला भेट देऊया आणि शांत + संतुलित आयुष्याची गुरुकिल्ली unlock करूया.</p>
+        </div>
+      </article>
+
+      <aside class="card">
+        <h3 class="display"><span class="big">नर्वस सिस्टीम म्हणजे नेमकं काय?</span><br><span class="small">(Internal Communication Network)</span></h3>
+        <p>जसं मोठ्या कंपनीमध्ये एक Head Office असतं — सूचना पाठवतं, माहिती गोळा करतं — तसंच काम <strong>नर्वस सिस्टीम</strong> तुमच्या शरीरात करते.</p>
+        <ul>
+          <li><strong>CNS (Central Nervous System)</strong> = कंपनीचा <em>CEO</em> — मेंदू + पाठीचा कणा. मोठे निर्णय इथे.</li>
+          <li><strong>PNS (Peripheral Nervous System)</strong> = कर्मचाऱ्यांचं जाळं — शरीरभर पसरलेल्या नसा, ज्या सूचना पुढे-पाठवतात.</li>
+        </ul>
+        <div class="callout smol">
+          <p><strong>उदा.:</strong> गरम भांड्याला हात लागला → PNS माहिती मेंदूकडे नेतो → CNS कमांड देतो “हात मागे घे!” → हात ताबडतोब मागे.</p>
+        </div>
+        <p class="smol">🚗 <em>कल्पना:</em> मेंदू (बॉस) “गाडी चालवा” निर्णय घेतो; पाठीचा कणा मुख्य केबल; हात-पाय (कर्मचारी) action मध्ये.</p>
+      </aside>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>तुमच्या शरीराचे दोन ‘ऑटोमॅटिक मोड’ — ॲक्सिलरेटर आणि ब्रेक</h2>
+      <p>आपल्या <strong>Autonomic Nervous System (ANS)</strong> मुळे हृदयाची धडधड, श्वासोच्छ्वास, पचन — हे सगळं आपोआप चालतं. ANS चे दोन core मोड:</p>
+
+      <div class="split">
+        <div class="mode accel">
+          <span class="tag">⚡ Accelerator</span>
+          <h3>१) Sympathetic Nervous System — ॲक्शन/“Fight-or-Flight”</h3>
+          <p>अचानक एक कुत्रा तुमच्या मागे लागला अशी कल्पना करा:</p>
+          <ul>
+            <li>हृदयाची धडधड वाढते (जास्त ऑक्सिजन/रक्त).</li>
+            <li>श्वास वेगाने होतो.</li>
+            <li>स्नायू ताणले जातात — पळण्यासाठी किंवा लढण्यासाठी तयार.</li>
+          </ul>
+          <p class="smol">हेच म्हणजे ॲक्सिलरेटर दाबणं. आजच्या जगात डेडलाईन, वाद, सततचा ताण — हेच “धोके”.</p>
+        </div>
+        <div class="mode brake">
+          <span class="tag">🛑 Brake</span>
+          <h3>२) Parasympathetic Nervous System — “Rest &amp; Digest”</h3>
+          <p>दिवसभरानंतर सोफ्यावर शांत बसून गरम चहा… आणि शरीर रिलॅक्स मोडमध्ये:</p>
+          <ul>
+            <li>हृदयगती शांत होते.</li>
+            <li>श्वास संथ व खोल.</li>
+            <li>पचनक्रिया सुरळीत; शरीर <em>repair</em> मोडमध्ये.</li>
+          </ul>
+          <p class="smol">हा ब्रेक मोड ऊर्जा सेव्ह करतो, सिस्टीम दुरुस्त करतो, nervous system ला संतुलित ठेवतो.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <h3>समस्या कुठे सुरू होते?</h3>
+        <p>जेव्हा गाडी कायम ॲक्सिलरेटरवर! सततचा ताण = सतत Sympathetic सक्रिय → Parasympathetic/ब्रेक विसरतो → <strong>Nervous System Dysregulation</strong>.</p>
+        <p>या कोर्समध्ये आपणच शिकणार — <em>ब्रेक कसा लावायचा</em> आणि गाडी पुन्हा आपल्या कंट्रोलमध्ये कशी आणायची.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+      <h2>TL;DR — Big ↔ Small Recap</h2>
+      <p class="display"><span class="big">CNS = CEO</span> • <span class="small">PNS = कर्मचाऱ्यांचं नेटवर्क</span></p>
+      <p class="display"><span class="big">Sympathetic = ⚡ Action</span> • <span class="small">Parasympathetic = 🛑 Chill</span></p>
+      <p class="display"><span class="big">Balance = Health</span> • <span class="small">Dysregulation = सततचा ताण</span></p>
+    </section>
+
+    <section class="next" style="margin-top:28px;">
+      <div>
+        <div class="kicker">पुढील भाग — (भाग ब)</div>
+        <p class="smol">• तुमची सिस्टीम ‘डिसरेग्युलेटेड’ आहे का? लक्षणं ओळखूया.<br>
+        • <strong>Vagus Nerve</strong>: तुमच्या शरीरातील सर्वात मोठा “ब्रेक”. त्याला activate कसं करायचं?</p>
+      </div>
+      <a class="btn" href="#" onclick="alert('भाग (ब) लवकरच — Vagus Nerve deep dive + practical ब्रेक-ॲक्टिव्हेशन!'); return false;">NEXT ▶</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Designed with ☄️ Orange Cosmic vibes — big & small dramatic type. Built for focus, calm, आणि full control.</p>
+  </footer>
+</body>
+</html>
